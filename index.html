@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Palak Chouhan — Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #F4F3EE;
+      --warm-white: #F4F3EE;
+      --ink: #000001;
+      --mocha: #8A817C;
+      --gold: #9A031E;
+      --gold-light: rgba(154,3,30,0.18);
+      --rust: #7a0018;
+      --sage: #8A817C;
+      --border: rgba(138,129,124,0.22);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 1.2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(244,243,238,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--mocha); letter-spacing: 0.02em;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--ink); letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative; padding-bottom: 2px;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--mocha); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 40%, rgba(154,3,30,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(138,129,124,0.06) 0%, transparent 60%);
+    }
+
+    /* Decorative lines */
+    .hero-bg::before {
+      content: '';
+      position: absolute; top: 15%; right: 10%;
+      width: 300px; height: 300px;
+      border: 1px solid rgba(154,3,30,0.18);
+      border-radius: 50%;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; top: 20%; right: 13%;
+      width: 220px; height: 220px;
+      border: 1px solid rgba(154,3,30,0.1);
+      border-radius: 50%;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid var(--gold-light);
+      padding: 0.35rem 1rem; border-radius: 2rem;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--ink); margin-bottom: 0.5rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .hero-name span { color: var(--mocha); font-weight: 600; }
+
+    .hero-subtitle {
+      font-size: 1rem; font-weight: 300;
+      color: var(--mocha); letter-spacing: 0.04em;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.8s 0.25s ease both;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem; line-height: 1.8;
+      color: #5a5040; max-width: 520px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s 0.35s ease both;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--mocha); color: var(--cream);
+      text-decoration: none; padding: 0.85rem 2.2rem;
+      font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 0.25rem;
+      transition: background 0.3s, transform 0.2s;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+    .hero-cta:hover { background: var(--rust); transform: translateY(-2px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 4rem; }
+    section:nth-child(even) { background: var(--cream); }
+
+    .section-label {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400; color: var(--ink);
+      margin-bottom: 3rem; line-height: 1.1;
+    }
+
+    .section-title span { color: var(--mocha); }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      max-width: 1000px;
+    }
+
+    .about-text p {
+      font-size: 0.97rem; line-height: 1.95;
+      color: #3a3a3a; margin-bottom: 1.2rem;
+    }
+
+    .about-highlights {
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+
+    .highlight-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--warm-white);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    .highlight-icon { font-size: 1.3rem; margin-top: 0.1rem; }
+    .highlight-text h4 { font-size: 0.85rem; font-weight: 500; color: var(--mocha); margin-bottom: 0.2rem; }
+    .highlight-text p { font-size: 0.82rem; color: #5a5a5a; line-height: 1.5; }
+
+    /* ── EDUCATION ── */
+    .education-list { display: flex; flex-direction: column; gap: 1.5rem; max-width: 800px; }
+
+    .edu-card {
+      display: flex; gap: 2rem; align-items: flex-start;
+      padding: 2rem; background: var(--warm-white);
+      border: 1px solid var(--border); border-radius: 0.75rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+
+    .edu-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--gold), var(--mocha));
+    }
+
+    .edu-card:hover { transform: translateX(6px); box-shadow: 0 8px 30px rgba(154,3,30,0.1); }
+
+    .edu-year {
+      font-size: 0.78rem; font-weight: 500;
+      color: var(--gold); letter-spacing: 0.05em;
+      white-space: nowrap; padding-top: 0.2rem;
+      min-width: 90px;
+    }
+
+    .edu-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 600;
+      color: var(--ink); margin-bottom: 0.3rem;
+    }
+
+    .edu-info p { font-size: 0.88rem; color: var(--mocha); }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: flex; flex-direction: column; gap: 2.5rem; max-width: 900px; }
+
+    .skill-group h3 {
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--mocha); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+
+    .skill-group h3::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    .badge {
+      padding: 0.45rem 1.1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 2rem;
+      font-size: 0.82rem; color: var(--ink);
+      background: var(--warm-white);
+      transition: all 0.25s ease;
+      cursor: default;
+    }
+
+    .badge:hover {
+      background: var(--mocha); color: var(--cream);
+      border-color: var(--mocha);
+      transform: translateY(-2px);
+    }
+
+    /* ── INTERESTS ── */
+    .interests-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.2rem; max-width: 800px;
+    }
+
+    .interest-card {
+      text-align: center; padding: 2rem 1rem;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .interest-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(154,3,30,0.1); }
+    .interest-card .icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .interest-card p { font-size: 0.85rem; color: var(--mocha); font-weight: 500; }
+
+    /* ── OBJECTIVE ── */
+    #objective {
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+
+    .objective-box {
+      max-width: 700px;
+      padding: 4rem;
+      border: 1px solid var(--gold-light);
+      border-radius: 1rem;
+      background: linear-gradient(135deg, rgba(154,3,30,0.04), rgba(138,129,124,0.04));
+      position: relative;
+    }
+
+    .objective-box::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem; line-height: 1;
+      color: var(--gold-light);
+      position: absolute; top: -1rem; left: 1.5rem;
+    }
+
+    .objective-box p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400;
+      line-height: 1.75; color: var(--ink);
+      font-style: italic; position: relative; z-index: 1;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: #000001 !important; }
+    #contact .section-label { color: var(--gold-light); }
+    #contact .section-title { color: var(--cream); }
+    #contact .section-title span { color: var(--gold); }
+
+    .contact-grid {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.2rem 1.8rem;
+      border: 1px solid rgba(244,243,238,0.12);
+      border-radius: 0.75rem;
+      text-decoration: none;
+      transition: background 0.3s, border-color 0.3s;
+      background: rgba(244,243,238,0.04);
+    }
+
+    .contact-item:hover {
+      background: rgba(154,3,30,0.18);
+      border-color: var(--gold);
+    }
+
+    .contact-item .icon { font-size: 1.3rem; }
+    .contact-item div { display: flex; flex-direction: column; }
+    .contact-item span:first-child { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); }
+    .contact-item span:last-child { font-size: 0.9rem; color: var(--cream); margin-top: 0.15rem; }
+
+    .footer-note {
+      margin-top: 4rem;
+      font-size: 0.78rem; color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.75rem; }
+      #hero, section { padding: 5rem 1.5rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .edu-card { flex-direction: column; gap: 0.5rem; }
+      .objective-box { padding: 2.5rem 1.5rem; }
+      .contact-grid { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">Palak Chouhan</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Open to Opportunities</div>
+      <h1 class="hero-name">Palak<br><span>Chouhan</span></h1>
+      <p class="hero-subtitle">BBA-DBE Student &nbsp;·&nbsp; Economics Enthusiast &nbsp;·&nbsp; CS Aspirant</p>
+      <p class="hero-desc">A Bhopal-based student with a passion for business, entrepreneurship, economics, and management — driven by curiosity and a desire to build real-world skills.</p>
+      <a href="#contact" class="hero-cta">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label reveal">Who I Am</p>
+    <h2 class="section-title reveal">About <span>Me</span></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I am a Bhopal-based student with a strong interest in business, entrepreneurship, economics, and management. I am particularly drawn towards understanding business laws and the practical dynamics of how organizations operate and grow.</p>
+        <p>Currently, I am focused on exploring opportunities that help me build real-world skills, develop entrepreneurial thinking, and gain a deeper understanding of the business and finance landscape. I believe in continuous learning and actively seek ways to expand my knowledge beyond academics.</p>
+      </div>
+      <div class="about-highlights reveal">
+        <div class="highlight-item">
+          <div class="highlight-icon">⚖️</div>
+          <div class="highlight-text">
+            <h4>Business Laws</h4>
+            <p>Keen interest in understanding legal frameworks that govern organizations</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">💡</div>
+          <div class="highlight-text">
+            <h4>Entrepreneurship</h4>
+            <p>Developing entrepreneurial thinking and building real-world skills</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">📈</div>
+          <div class="highlight-text">
+            <h4>Finance & Economics</h4>
+            <p>Curious about business environments and the finance landscape</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label reveal">Academic Journey</p>
+    <h2 class="section-title reveal">My <span>Education</span></h2>
+    <div class="education-list">
+      <div class="edu-card reveal">
+        <div class="edu-year">2025 – 2028</div>
+        <div class="edu-info">
+          <h3>IIM Bangalore</h3>
+          <p>Bachelor of Business Administration — Digital Business & Entrepreneurship (DBE)</p>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-year">2024 – 2027</div>
+        <div class="edu-info">
+          <h3>RKDF University, Bhopal</h3>
+          <p>Bachelor of Arts in Economics</p>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-year">Completed 2023</div>
+        <div class="edu-info">
+          <h3>St. Joseph's Convent School</h3>
+          <p>Senior Secondary Education — Class 12</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label reveal">What I Bring</p>
+    <h2 class="section-title reveal">Core <span>Skills</span></h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h3>🗣️ Communication & Language</h3>
+        <div class="badges">
+          <span class="badge">Strong Communication</span>
+          <span class="badge">English</span>
+          <span class="badge">Hindi</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>💼 Business & Finance</h3>
+        <div class="badges">
+          <span class="badge">Business Laws</span>
+          <span class="badge">Entrepreneurship</span>
+          <span class="badge">Finance Curiosity</span>
+          <span class="badge">Business Environments</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>💻 Digital Skills</h3>
+        <div class="badges">
+          <span class="badge">Video Editing</span>
+          <span class="badge">Social Media Management</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <p class="section-label reveal">Beyond Academics</p>
+    <h2 class="section-title reveal">Interests & <span>Hobbies</span></h2>
+    <div class="interests-grid">
+      <div class="interest-card reveal">
+        <div class="icon">📚</div>
+        <p>Reading</p>
+      </div>
+      <div class="interest-card reveal">
+        <div class="icon">🧠</div>
+        <p>Psychology</p>
+      </div>
+      <div class="interest-card reveal">
+        <div class="icon">🏸</div>
+        <p>Badminton</p>
+      </div>
+      <div class="interest-card reveal">
+        <div class="icon">🎾</div>
+        <p>Pickleball</p>
+      </div>
+      <div class="interest-card reveal">
+        <div class="icon">🌱</div>
+        <p>Self-Growth</p>
+      </div>
+      <div class="interest-card reveal">
+        <div class="icon">💡</div>
+        <p>New Ideas</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER OBJECTIVE -->
+  <section id="objective">
+    <div class="objective-box reveal">
+      <p>To continuously gain knowledge and develop a strong understanding of the business and finance world, while building practical skills that contribute to long-term growth in entrepreneurship and management.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label reveal">Let's Connect</p>
+    <h2 class="section-title reveal">Get in <span>Touch</span></h2>
+    <div class="contact-grid">
+      <div class="contact-item reveal">
+        <span class="icon">📍</span>
+        <div>
+          <span>Location</span>
+          <span>Bhopal, Madhya Pradesh</span>
+        </div>
+      </div>
+      <a href="mailto:palakchouhan910@gmail.com" class="contact-item reveal">
+        <span class="icon">📧</span>
+        <div>
+          <span>Email</span>
+          <span>palakchouhan910@gmail.com</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/palakchouhan19" target="_blank" class="contact-item reveal">
+        <span class="icon">🔗</span>
+        <div>
+          <span>LinkedIn</span>
+          <span>palakchouhan19</span>
+        </div>
+      </a>
+    </div>
+    <p class="footer-note reveal">© 2025 Palak Chouhan · Designed with intention</p>
+  </section>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Navbar shadow on scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.boxShadow =
+        window.scrollY > 20 ? '0 2px 20px rgba(138,129,124,0.12)' : 'none';
+    });
+  </script>
+</body>
+</html>
